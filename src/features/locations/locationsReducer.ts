@@ -35,13 +35,10 @@ export type LocationActions =
 export function locationsReducer(state: SavedLocation[], action: LocationActions): SavedLocation[] {
   switch (action.type) {
     case LocationActionType.ADD: {
-      const exist = state.some((loc) => loc.id === action.payload.id);
+      const saved: SavedLocation = { ...action.payload, status: 'success', error: undefined };
+      const exists = state.some((loc) => loc.id === saved.id);
 
-      if (exist) {
-        return state;
-      }
-
-      return [...state, { ...action.payload, status: 'success', error: undefined }];
+      return exists ? state.map((loc) => (loc.id === saved.id ? saved : loc)) : [...state, saved];
     }
 
     case LocationActionType.REMOVE:

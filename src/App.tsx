@@ -1,20 +1,31 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to fill in
- * the whole Weather Dashboard here — read TASK.md, plan the approach with your
- * assistant, and build it in small, understood steps. Replace this component as
- * you go, and record each decision in CHANGELOG.md.
- */
+import { useState } from 'react';
+import { SearchBar } from './components/SearchBar';
+import { WeatherCard } from './components/WeatherCard';
+import { useWeather } from './hooks/useWeather';
+import type { Units } from './types';
+import { SavedLocations } from './components/SavedLocations';
+import { useSavedLocations } from './hooks/useSavedLocations';
+
 export function App() {
+  const [searchParams, setSearchParams] = useState<{ query: string; units: Units }>();
+  const { result, isLoading, error } = useWeather(searchParams?.query, searchParams?.units);
+  const { locations, save, remove, refetch } = useSavedLocations();
+
+  const handleSearch = (query: string, units: Units) => {
+    setSearchParams({ query, units });
+  };
+
+  const handleSave = () => {
+    if (result) {
+      save(result);
+    }
+  };
+
   return (
     <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <SearchBar onSearch={handleSearch} />
+      <WeatherCard result={result} isLoading={isLoading} error={error} onSave={handleSave} />
+      <SavedLocations locations={locations} onRemove={remove} onRefetch={refetch} />
     </main>
   );
 }

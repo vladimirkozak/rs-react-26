@@ -14,3 +14,13 @@ export interface SavedLocation {
   status: Status;
   error?: string;
 }
+
+export interface WeatherResult {
+  name: string;
+  latitude: number;
+  longitude: number;
+  temperature: number;
+  code: number;
+  units: Units;
+  fetchedAt: number;
+}
