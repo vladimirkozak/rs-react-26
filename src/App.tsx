@@ -5,6 +5,8 @@ import { useWeather } from './hooks/useWeather';
 import type { Units } from './types';
 import { SavedLocations } from './components/SavedLocations';
 import { useSavedLocations } from './hooks/useSavedLocations';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { CrashTestButton } from './components/CrashTestButton';
 
 export function App() {
   const [searchParams, setSearchParams] = useState<{ query: string; units: Units }>();
@@ -24,8 +26,11 @@ export function App() {
   return (
     <main>
       <SearchBar onSearch={handleSearch} />
-      <WeatherCard result={result} isLoading={isLoading} error={error} onSave={handleSave} />
-      <SavedLocations locations={locations} onRemove={remove} onRefetch={refetch} />
+      <ErrorBoundary>
+        <CrashTestButton />
+        <WeatherCard result={result} isLoading={isLoading} error={error} onSave={handleSave} />
+        <SavedLocations locations={locations} onRemove={remove} onRefetch={refetch} />
+      </ErrorBoundary>
     </main>
   );
 }

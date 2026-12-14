@@ -79,3 +79,19 @@
 - **Decision & justification:** Already recorded — `useLocalStorage` as the read/parse/write primitive with `useLocalStorageReducer` built on it.
 - **Concepts explained:** Runtime validation of persisted data; persisting transient UI statuses across reloads.
 - **TODO:** `ErrorBoundary` (Feature 7) and full test suite (Feature 8); consider whether transient `loading`/`error` statuses should be persisted/reset on load.
+
+## 2026-12-11 — Error Boundary design (Feature 7)
+
+- **Did:** Decided the Error Boundary design before implementing it.
+- **Options considered:** placement (wrap the whole app vs just `WeatherCard` + `SavedLocations`); recovery (retry/reset vs page reload); what is logged vs surfaced; where the test-trigger lives. Reading: `docs/README.md` → Error Boundary (React `Component#catching-rendering-errors`).
+- **Decision & justification:** Boundary wraps `WeatherCard` + `SavedLocations` so the search stays usable if they crash; fallback shows a message and a "Try again" that resets without reloading; details go only to `componentDidCatch`, the user sees a generic message without a stack; the test button lives inside the boundary and flips state so the error is thrown during render, because boundaries don't catch errors thrown in `onClick`.
+- **Concepts explained:** Boundaries catch errors during render/lifecycle, not in event handlers or async code; the class-only nature of boundaries.
+- **TODO:** Implement it; make "Try again" also reset the state that caused the throw (otherwise it re-throws immediately).
+
+## 2026-12-11 — Error Boundary implemented; all checks green
+
+- **Did:** Implemented `ErrorBoundary` (`getDerivedStateFromError` + `componentDidCatch` logging, fallback + "Try again"), `CrashTestButton` (throws during render, lives inside the boundary), wrapped `WeatherCard` + `SavedLocations`; extracted `useSavedLocations`. `tsc`, `lint`, `format`, `test` all pass.
+- **Options considered:** As in the Error Boundary design entry.
+- **Decision & justification:** As recorded — boundary around the results area; retry resets state; details only in `componentDidCatch`.
+- **Concepts explained:** A caught render error unmounts the children, so "Try again" remounts them with fresh state (which is why the crash flag resets).
+- **TODO:** Feature 8 — full test suite + coverage (≥80% statements, others ≥50%); deployment.
