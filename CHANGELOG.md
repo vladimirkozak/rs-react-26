@@ -95,3 +95,28 @@
 - **Decision & justification:** As recorded — boundary around the results area; retry resets state; details only in `componentDidCatch`.
 - **Concepts explained:** A caught render error unmounts the children, so "Try again" remounts them with fresh state (which is why the crash flag resets).
 - **TODO:** Feature 8 — full test suite + coverage (≥80% statements, others ≥50%); deployment.
+
+## 2026-12-11 — Testing strategy (Feature 8)
+
+- **Did:** Agreed the test plan and network-mocking approach before writing tests.
+- **Options considered:** what deserves a test (pure reducer/validator, hooks, component behavior, `App` integration) vs an implementation detail; behavior-first RTL queries; mocking the network with `vi.stubGlobal('fetch', vi.fn())` keyed by URL.
+- **Decision & justification:** Covered reducer (all actions + `default` + no mutation), `isSavedLocations`, components via roles/text (`SearchBar`, `WeatherCard`, `SavedLocations`/`SavedLocationItem`, `ErrorBoundary`), `App` integration incl. persistence across remount, and hooks (`useLocalStorage`, `useWeather` success/error/cancel, `useRefetchLocations` success/error/no-duplicates/abort). Mock fetch and clean up with `vi.unstubAllGlobals()` + `localStorage.clear()`; target ≥80% statements, others ≥50%.
+- **Concepts explained:** Behavior vs implementation detail; role/text queries; network mocking and test cleanup.
+- **Re-`ADD` semantics:** re-`ADD` with the same `id` **replaces** the entry with fresh `units`/`weather` (a repeat Save is an explicit user action); the test asserts a single entry with the new data.
+- **TODO:** Write the tests; verify coverage (≥80% statements, others ≥50%).
+
+## 2026-12-11 — Test suite added (Feature 8)
+
+- **Did:** Added Vitest + RTL tests for `App` integration (search/save/remove/update success+error), `locationsReducer`, `isSavedLocations`, `ErrorBoundary`, `WeatherCard`, `SearchBar`, `SavedLocationItem`, `useLocalStorage`. Network mocked by URL, `localStorage` cleaned between tests. Coverage: statements 96.98%, branches 76.69%, functions 95%, lines 98.07% (all above thresholds); suite green.
+- **Options considered:** Per the recorded testing strategy.
+- **Decision & justification:** Behavior-first via roles/text as planned; reducer asserted on pure output.
+- **Concepts explained:** Role/text queries, `findBy` for async, mocking `fetch` by URL, spying `console.error`.
+- **TODO:** Add tests for persistence across remount, `useLocalStorage` write + validator reject, reducer `default` + non-matching id, and abort/cleanup (Feature 6); clean lint warnings (`require-await`, `max-lines`).
+
+## 2026-12-11 — Test gaps closed
+
+- **Did:** Added: persistence across remount (`App`), `useLocalStorage` write + wrong-type fallback, reducer `default` + non-matching-id cases, `useWeather` abort on unmount and on city change, `useRefetchLocations` abort + no-dispatch-after-unmount. Coverage now statements 98.19%, branches 82.52%, functions 96.66%, lines 98.71%; 37 tests green.
+- **Options considered:** The gaps flagged in the review of the first suite.
+- **Decision & justification:** Student closed the Feature 5/6 behavior gaps and the reducer edge cases.
+- **Concepts explained:** `@ts-expect-error` vs `ts-ignore` for an unreachable union branch; asserting abort/no-dispatch cleanup.
+- **TODO:** Run `pnpm format:fix` (two test files are unformatted, `pnpm format` is red); optional lint-warning cleanup; `pnpm build`; deploy.
