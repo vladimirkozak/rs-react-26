@@ -1,1 +1,25 @@
 # Decision log — Character Catalog (Task 2)
+
+## 2026-12-15 — Router choice
+
+- **Did:** Chose the routing library the app will be built on.
+- **Options considered:** React Router vs TanStack Router. Criteria: the API actually needed (nested layouts, params, search params), the data-loading model, bundle/learning cost, and how it pairs with later state/query choices. Reading: `docs/router.md` → _Getting Started_ / _API Reference_.
+- **Decision & justification:** React Router — its built-in hooks (`useSearchParams`, `useParams`) and `Outlet` are enough to drive pagination, search, and master-detail against the Rick & Morty API without complicating the setup.
+- **Concepts explained:** none yet.
+- **TODO:** decide data vs declarative mode next.
+
+## 2026-12-15 — Routing mode (data vs declarative)
+
+- **Did:** Chose how React Router is wired and where data is loaded.
+- **Options considered:** Declarative (`BrowserRouter` + `Routes`/`Route`, fetch inside components) vs Data (`createBrowserRouter` + `RouterProvider`, `loader`/`action`). Criteria: app size, where loading/errors are handled, testability, fit with master-detail and pagination. Reading: `docs/router.md` → _Getting Started_ and the data-router links.
+- **Decision & justification:** Declarative — local data loading inside components makes independent spinners/error states for list and detail easy in master-detail, and simplifies unit testing via `MemoryRouter`.
+- **Concepts explained:** none yet.
+- **TODO:** decide the URL schema for page/search/selected detail next.
+
+## 2026-12-15 — URL schema
+
+- **Did:** Chose how the URL encodes pagination, search, and the selected item.
+- **Options considered:** Search params (`?page=2&search=rick&details=1`) vs path params (`/:page/:id`) vs a hybrid. Criteria: shareable/bookmarkable links, back/forward behavior, keeping visible state matching the URL, ease of reading via `useSearchParams`/`useParams`; plus `?page=1` must be present by default and search resets page to 1. Reading: `docs/router.md` → _Basic Routing_ (URL values) and _Hooks_ (`useSearchParams`, `useParams`).
+- **Decision & justification:** Hybrid — `/characters/:id?page=1&search=rick` — `:id` in the path renders details naturally via a nested `<Outlet />`, while query params conveniently hold pagination and search state across navigation and link sharing.
+- **Concepts explained:** none yet.
+- **TODO:** plan the route/component tree before coding; testing strategy and E2E scope still open.
