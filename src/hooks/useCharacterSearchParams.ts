@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { useSearchParams } from "react-router";
+import { useEffect } from 'react';
+import { useSearchParams } from 'react-router';
 
 export function useCharacterSearchParams() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -36,5 +36,5 @@ export function useCharacterSearchParams() {
     setSearch,
     setPage,
     query: searchParams.toString(),
-  }
+  };
 }
