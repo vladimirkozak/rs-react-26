@@ -20,6 +20,14 @@
 
 - **Did:** Chose how the URL encodes pagination, search, and the selected item.
 - **Options considered:** Search params (`?page=2&search=rick&details=1`) vs path params (`/:page/:id`) vs a hybrid. Criteria: shareable/bookmarkable links, back/forward behavior, keeping visible state matching the URL, ease of reading via `useSearchParams`/`useParams`; plus `?page=1` must be present by default and search resets page to 1. Reading: `docs/router.md` → _Basic Routing_ (URL values) and _Hooks_ (`useSearchParams`, `useParams`).
-- **Decision & justification:** Hybrid — `/characters/:id?page=1&search=rick` — `:id` in the path renders details naturally via a nested `<Outlet />`, while query params conveniently hold pagination and search state across navigation and link sharing.
+- **Decision & justification:** Hybrid — `/characters/:id?page=1&name=rick` — `:id` in the path renders details naturally via a nested `<Outlet />`, while query params conveniently hold pagination and search state across navigation and link sharing.
 - **Concepts explained:** none yet.
 - **TODO:** plan the route/component tree before coding; testing strategy and E2E scope still open.
+
+## 2026-12-20 — Search param name reconciled to `name`
+
+- **Did:** Aligned the URL-schema entry with the code, which uses `?name=rick`.
+- **Options considered:** Keep `name` in the app URL and fix the log, vs switch the app URL to `search` and map it to the API's `name` when fetching. Criteria: matching the external Rick & Morty API and not misleading, while TASK's `?search=rick` is only an example.
+- **Decision & justification:** Keep `name` in the app URL — it doesn't contradict the API and won't mislead, and TASK only gives `search` as an example.
+- **Concepts explained:** The app's own URL query params are a design choice separate from the external API's query params.
+- **TODO:** unit vs E2E testing strategy and network mocking; E2E scope/structure still open.

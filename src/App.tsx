@@ -16,7 +16,7 @@ export function App() {
     <main>
       <h1>Character Catalog — start here</h1>
       <Routes>
-        <Route path="/" element={<Navigate to={'/characters'} replace />} />
+        <Route path="/" element={<Navigate to={'/characters?page=1'} replace />} />
         <Route path="/characters" element={<CharactersPage />}>
           <Route path=":id" element={<CharacterDetails />} />
         </Route>
