@@ -15,7 +15,9 @@ export function SearchBar({ initialValue, onSearch }: SearchBarProps) {
 
   const handleClear = () => {
     setValue('');
-    onSearch('');
+    if (initialValue) {
+      onSearch('');
+    }
   };
 
   return (
