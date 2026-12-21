@@ -52,7 +52,7 @@ export function useCharacter(id: string | undefined) {
   const current = result && result.id === id ? result : null;
 
   return {
-    character: result?.character ?? null,
+    character: current?.character ?? null,
     isLoading: Boolean(id) && !current,
     error: current?.error ?? null,
   };

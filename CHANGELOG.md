@@ -31,3 +31,11 @@
 - **Decision & justification:** Keep `name` in the app URL — it doesn't contradict the API and won't mislead, and TASK only gives `search` as an example.
 - **Concepts explained:** The app's own URL query params are a design choice separate from the external API's query params.
 - **TODO:** unit vs E2E testing strategy and network mocking; E2E scope/structure still open.
+
+## 2026-12-20 — Testing strategy & network mocking
+
+- **Did:** Chose what unit/RTL tests cover and how the network is mocked in them.
+- **Options considered:** Narrow unit scope (logic only) vs broad RTL scope with `MemoryRouter` (routing, `/` redirect, 404, pagination, search, detail loading); network mock via `vi.stubGlobal('fetch', …)` vs MSW. Criteria: cheap/stable in jsdom vs what only a browser shows, coverage, extra dependencies, readability. Reading: `docs/README.md` → Vitest / React Testing Library.
+- **Decision & justification:** Broad unit/RTL coverage via `MemoryRouter`, with Playwright covering real-browser end-to-end flows (navigation, history, built bundle) — this keeps coverage ≥ 80% without needless duplication. Mock the network with `vi.stubGlobal('fetch', …)` — there are only two simple GET endpoints and it needs no extra dependencies while staying readable.
+- **Concepts explained:** `MemoryRouter` for in-memory routing in tests.
+- **TODO:** E2E spec structure (page-object helper vs inline selectors) still open.
