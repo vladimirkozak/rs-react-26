@@ -6,13 +6,13 @@ async function fetchCharacter(id: string, signal: AbortSignal) {
   const res = await fetch(`${ENDPOINTS.characters}/${id}`, { signal });
 
   if (!res.ok) {
-    throw new Error('character failed');
+    throw new Error(res.status === 404 ? 'Character not found' : 'character failed');
   }
 
   return res.json();
 }
 
-export function useCharacter(id: string) {
+export function useCharacter(id: string | undefined) {
   const [character, setCharacter] = useState<Character | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -34,6 +34,7 @@ export function useCharacter(id: string) {
       } catch (err) {
         if (!signal.aborted) {
           setError(err instanceof Error ? err.message : 'Something went wrong');
+          setCharacter(null);
         }
       } finally {
         if (!signal.aborted) {

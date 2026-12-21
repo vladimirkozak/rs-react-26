@@ -20,7 +20,7 @@ export function CharactersPage() {
       {isLoading && <p>Loading characters...</p>}
       {error && <p>{error}</p>}
 
-      {!isLoading && !error && (
+      {!isLoading && !error && totalPages > 0 && (
         <ul>
           {characters.map((character: Character) => (
             <li key={character.id}>
