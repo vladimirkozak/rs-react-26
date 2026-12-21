@@ -1,0 +1,14 @@
+.layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.listSection {
+  flex: 1;
+}
+
+.detailsSection {
+  flex: 1;
+  min-width: 280px;
+}

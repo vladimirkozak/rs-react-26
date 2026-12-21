@@ -13,9 +13,11 @@ async function fetchCharacter(id: string, signal: AbortSignal) {
 }
 
 export function useCharacter(id: string | undefined) {
-  const [character, setCharacter] = useState<Character | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [result, setResult] = useState<{
+    id: string;
+    character: Character | null;
+    error: string | null;
+  } | null>(null);
 
   useEffect(() => {
     if (!id) {
@@ -26,37 +28,32 @@ export function useCharacter(id: string | undefined) {
     const { signal } = controller;
 
     const load = async () => {
-      setIsLoading(true);
-      setError(null);
-
       try {
-        setCharacter(await fetchCharacter(id, signal));
+        const character = await fetchCharacter(id, signal);
+
+        if (!signal.aborted) {
+          setResult({ id, character, error: null });
+        }
       } catch (err) {
         if (!signal.aborted) {
-          setError(err instanceof Error ? err.message : 'Something went wrong');
-          setCharacter(null);
-        }
-      } finally {
-        if (!signal.aborted) {
-          setIsLoading(false);
+          const error = err instanceof Error ? err.message : 'Something went wrong';
+          setResult({ id, character: null, error });
         }
       }
     };
 
-    load();
+    void load();
 
     return () => {
       controller.abort();
     };
   }, [id]);
 
-  if (!id) {
-    return { character: null, isLoading: false, error: null };
-  }
+  const current = result && result.id === id ? result : null;
 
   return {
-    character,
-    isLoading,
-    error,
+    character: result?.character ?? null,
+    isLoading: Boolean(id) && !current,
+    error: current?.error ?? null,
   };
 }
