@@ -20,7 +20,7 @@ export function CharacterDetails() {
   }
 
   return (
-    <aside>
+    <div>
       <Link to={`/characters${search}`}>Close</Link>
       <h2>{character?.name}</h2>
       <img src={character?.image} alt={character?.name} />
@@ -29,6 +29,6 @@ export function CharacterDetails() {
       <p>Gender: {character?.gender}</p>
       <p>Origin: {character?.origin.name}</p>
       <p>Location: {character?.location.name}</p>
-    </aside>
+    </div>
   );
 }

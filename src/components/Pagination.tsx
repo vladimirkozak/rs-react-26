@@ -6,7 +6,7 @@ interface PaginationProps {
 
 export function Pagination({ page, totalPages, onPageChange }: PaginationProps) {
   return (
-    <div>
+    <div className="pagination">
       <button disabled={page <= 1} onClick={() => onPageChange(page - 1)}>
         Prev
       </button>
