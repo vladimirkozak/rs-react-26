@@ -39,3 +39,11 @@
 - **Decision & justification:** Broad unit/RTL coverage via `MemoryRouter`, with Playwright covering real-browser end-to-end flows (navigation, history, built bundle) — this keeps coverage ≥ 80% without needless duplication. Mock the network with `vi.stubGlobal('fetch', …)` — there are only two simple GET endpoints and it needs no extra dependencies while staying readable.
 - **Concepts explained:** `MemoryRouter` for in-memory routing in tests.
 - **TODO:** E2E spec structure (page-object helper vs inline selectors) still open.
+
+## 2026-12-20 — E2E scope & structure
+
+- **Did:** Chose how Playwright specs are organized and which journeys they cover.
+- **Options considered:** Page-object class/helpers vs inline role-based locators in each spec. Criteria: readability and duplication across ~4 journeys, resilience to markup changes, how much abstraction is justified for a small suite, and keeping assertions on user-visible behavior. Reading: Playwright docs → _Page object models_, _Best practices / Locators_.
+- **Decision & justification:** Inline role-based locators (`getByRole`, `getByPlaceholder`) in each spec with a single shared `page.route` network-mock helper — a separate Page Object class is overkill for a small SPA, and semantic locators stay resilient to markup changes while showing user behavior directly. Replace the starter `e2e/example.spec.ts` with scenarios from TASK.md: pagination, opening/closing details via `Outlet`, search resetting to page 1, and 404.
+- **Concepts explained:** none yet.
+- **TODO:** write the E2E specs.
