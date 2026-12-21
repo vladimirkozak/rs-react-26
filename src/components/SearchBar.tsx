@@ -13,6 +13,11 @@ export function SearchBar({ initialValue, onSearch }: SearchBarProps) {
     onSearch(value.trim());
   };
 
+  const handleClear = () => {
+    setValue('');
+    onSearch('');
+  };
+
   return (
     <form onSubmit={handleSubmit}>
       <input
@@ -21,7 +26,14 @@ export function SearchBar({ initialValue, onSearch }: SearchBarProps) {
         onChange={(e) => setValue(e.target.value)}
         placeholder="Search by name"
       />
-      <button type="submit">Search</button>
+      <button type="submit" disabled={!value.trim()}>
+        Search
+      </button>
+      {(value || initialValue) && (
+        <button type="button" onClick={handleClear}>
+          Clear
+        </button>
+      )}
     </form>
   );
 }
