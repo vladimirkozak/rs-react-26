@@ -1,3 +1,4 @@
+import { ProductList } from './components/ProductList/ProductList';
 import { ThemeToggle } from './components/ui/ThemeToggle';
 import { ThemeProvider } from './context/ThemeContext';
 
@@ -14,12 +15,8 @@ export function App() {
     <ThemeProvider>
       <main>
         <h1>Mini-shop — start here</h1>
-        <p>
-          Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-          assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-          <code>CHANGELOG.md</code>.
-        </p>
         <ThemeToggle />
+        <ProductList />
       </main>
     </ThemeProvider>
   );
