@@ -39,3 +39,19 @@
 - **Decision & justification:** React Router with two routes (catalog and cart) so cart state persistence can be properly verified across URL transitions, browser Back/Forward, and in E2E tests.
 - **Concepts explained:** SPA client-side routing, `BrowserRouter`, route layout, `basename` for subpath deployment.
 - **TODO:** Add `BrowserRouter` + routes; cart slice and cart page next.
+
+## 2026-12-26 — Router Wiring
+
+- **Did:** Wired `BrowserRouter` with `basename={import.meta.env.BASE_URL}` around the app, added the shared `Layout` (nav with `NavLink`s, cart count, `ThemeToggle`, `Outlet`), and routes `/` (catalog) and `/cart` (cart page).
+- **Options considered:** Follows the logged routing decision (React Router, catalog + cart routes).
+- **Decision & justification:** Per logged decision — React Router with two routes to verify cart persistence across URL transitions, Back/Forward, and in E2E tests.
+- **Concepts explained:** Layout routes with `Outlet`, `NavLink` active classes, `basename` from `BASE_URL`.
+- **TODO:** Set Vite `base` for the GitHub Pages deploy path.
+
+## 2026-12-26 — Cart Slice, Selectors & Cart UI
+
+- **Did:** Implemented the cart slice with normalized items (`{ id, quantity }`) and actions `addToCart`, `incrementQuantity`, `decrementQuantity`, `removeFromCart`; added `createSelector`-based `selectCartProducts` (joins cart items with products by id), `selectTotalCount`, and `selectTotalPrice`; wired `ProductCard` add button, `Cart`/`CartItem` with `Counter` and explicit Remove button, and header cart count. Removed inline `reduce` totals from components.
+- **Options considered:** Removal behavior — decrementing at quantity 1 auto-removes the item vs explicit Remove button vs disabled decrement at 1; normalized join in selectors per the logged store shape.
+- **Decision & justification:** Declined by student — implemented both auto-remove at decrement from 1 and an explicit Remove button, but gave no reason for that choice when asked. Justification still owed.
+- **Concepts explained:** Memoized selectors (`createSelector`), derived state via selectors, joining normalized cart with products, why components should not compute totals inline.
+- **TODO:** Testing strategy decision (unit/component tests, API mocking); cart persistence decision and implementation.

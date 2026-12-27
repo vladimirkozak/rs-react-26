@@ -2,14 +2,13 @@ import { NavLink, Outlet } from 'react-router';
 import { ThemeToggle } from '../ui/ThemeToggle/ThemeToggle';
 import { useAppSelector } from '../../store/hooks';
 import styles from './Layout.module.css';
+import { selectTotalCount } from '../../store/selectors/cartSelectors';
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   isActive ? styles.activeLink : styles.link;
 
 export function Layout() {
-  const totalCount = useAppSelector((state) =>
-    state.cart.items.reduce((sum, item) => sum + item.quantity, 0),
-  );
+  const totalCount = useAppSelector(selectTotalCount);
 
   return (
     <div>

@@ -6,14 +6,14 @@ import styles from './ProductCard.module.css';
 export function ProductCard({ product }: { product: Product }) {
   const dispatch = useAppDispatch();
 
-  const handleAppToCart = () => {
-    dispatch(addToCart(product));
+  const handleAddToCart = () => {
+    dispatch(addToCart(product.id));
   };
 
   return (
     <li>
       {product.title}
-      <button type="button" className={styles.addButton} onClick={handleAppToCart}>
+      <button type="button" className={styles.addButton} onClick={handleAddToCart}>
         add to cart
       </button>
     </li>
