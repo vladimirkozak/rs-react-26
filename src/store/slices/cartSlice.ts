@@ -22,8 +22,29 @@ const cartSlice = createSlice({
         state.items.push({ ...action.payload, quantity: 1 });
       }
     },
+    incrementQuantity(state, action: PayloadAction<Product>) {
+      const product = state.items.find((item) => item.id === action.payload.id);
+      if (product) {
+        product.quantity += 1;
+      }
+    },
+    decrementQuantity(state, action: PayloadAction<Product>) {
+      const product = state.items.find((item) => item.id === action.payload.id);
+      if (product) {
+        if (product.quantity > 1) {
+          product.quantity -= 1;
+        } else {
+          state.items = state.items.filter((item) => item.id !== action.payload.id);
+        }
+      }
+    },
+    removeFromCart(state, action: PayloadAction<Product>) {
+      state.items = state.items.filter((item) => item.id !== action.payload.id);
+    },
   },
 });
 
-export const { addToCart } = cartSlice.actions;
+export const { addToCart, incrementQuantity, decrementQuantity, removeFromCart } =
+  cartSlice.actions;
+
 export default cartSlice.reducer;

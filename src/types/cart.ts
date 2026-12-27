@@ -1,6 +1,5 @@
-export interface CartItem {
-  id: number;
-  title: string;
-  price: number;
+import type { Product } from './product';
+
+export interface CartItem extends Product {
   quantity: number;
 }
