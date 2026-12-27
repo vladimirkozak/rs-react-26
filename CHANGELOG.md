@@ -23,3 +23,19 @@
 - **Decision & justification:** Theme is a rarely-changed global UI setting with no complex business logic, derived state, or async work; Context avoids adding boilerplate to the Redux store and leaves it for frequently-updated domain state (cart, quantity/total counts, products catalog).
 - **Concepts explained:** Context vs store trade-offs; Context has no selective subscription, so it fits theme/i18n but not frequently-changing state.
 - **TODO:** Log cart persistence, testing strategy, and E2E scope decisions.
+
+## 2026-12-26 — Products Slice Implementation
+
+- **Did:** Set up the Redux store (`configureStore`, typed `useAppDispatch`/`useAppSelector`), added the `products` slice with a `loadProducts` async thunk, typed `Product`/API config, and rendered `ProductList`/`ProductCard` with loading and error states. Fixed strict TypeScript (`id: number`, typed props) and Oxfmt formatting.
+- **Options considered:** Store shape already decided (separate products/cart slices, derived totals); for async state the choice was how to model loading/error (slice `status` union + `error` message vs local component state).
+- **Decision & justification:** Put `status` and `error` in the Redux slice to share loading state across components (catalog, header/summary) without refetching on navigation and to simplify testing.
+- **Concepts explained:** Async thunk lifecycle (`pending`/`fulfilled`/`rejected`), selector-based reads, isolating state in the slice vs component.
+- **TODO:** Fix `src/App.test.tsx` (needs Provider; mock the API); testing strategy decision pending.
+
+## 2026-12-26 — Routing: React Router
+
+- **Did:** Chose React Router for the app's navigation (to be wired up: `BrowserRouter`, catalog `/` and cart `/cart` routes, shared layout, `basename` for GitHub Pages deploy).
+- **Options considered:** React Router vs TanStack Router vs no router (view switching); weighed what Feature 4 actually requires (cart persistence across navigation), setup cost vs prior knowledge from the Routing module, and stack fit (`docs/router.md`).
+- **Decision & justification:** React Router with two routes (catalog and cart) so cart state persistence can be properly verified across URL transitions, browser Back/Forward, and in E2E tests.
+- **Concepts explained:** SPA client-side routing, `BrowserRouter`, route layout, `basename` for subpath deployment.
+- **TODO:** Add `BrowserRouter` + routes; cart slice and cart page next.
