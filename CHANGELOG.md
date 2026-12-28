@@ -63,3 +63,11 @@
 - **Decision & justification:** Put the summary (count and total) in the Layout header instead of a sticky flyout so it doesn't cover catalog content and keeps cart totals always visible without extra clicks or UI complexity.
 - **Concepts explained:** Layout-level components persist across routes, reusing derived selectors for count and total.
 - **TODO:** Cart persistence decision (localStorage) and implementation; unit tests; E2E specs; deploy `base`.
+
+## 2026-12-26 — Cart Persistence: Store-level Sync
+
+- **Did:** Implemented store-level persistence: `cartStorage.ts` (`CART_STORAGE_KEY = 'app-cart'`, `loadCart` with `try/catch` + `isCartItem` guard requiring positive integer `id`/`quantity`, `saveCart`), `preloadedState.cart.items = loadCart()` in `configureStore`, and `cartListener` (`createListenerMiddleware` with a predicate comparing `cart.items` references to save only when the cart changes). Moved the products fetch into `Layout` with an `idle` guard so navigating back does not refetch; `ProductList` is now presentational.
+- **Options considered:** Library persistence middleware (`redux-persist`) vs a small store subscription / listener middleware vs a custom hook syncing in `useEffect`; weighed where the sync logic lives (store/domain vs UI lifecycle), rehydration timing before first render, and testability with `preloadedState`/storage mocks (`docs/state-management.md`).
+- **Decision & justification:** Sync at the Redux store level (initialState + `store.subscribe` / listener middleware) rather than a custom React hook: persistence logic is encapsulated in the store layer and independent of component lifecycle, initial cart state is rehydrated synchronously before the first render (no empty-counter flicker), and the slice and UI components stay easy to test in isolation with a mocked storage or injected `preloadedState`.
+- **Concepts explained:** Synchronous rehydration vs post-render `useEffect` sync, `store.subscribe`/`listenerMiddleware` trade-offs, validating parsed JSON from storage, test isolation via `preloadedState`.
+- **TODO:** Testing strategy decision (unit/component tests, API mocking); E2E scope decision and specs; deploy `base`/live link.
