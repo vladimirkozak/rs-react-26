@@ -1,19 +1,25 @@
 .counter {
   display: inline-flex;
   align-items: center;
+  height: 36px;
+  box-sizing: border-box;
   border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
   border-radius: 8px;
 }
 
 .button {
-  width: 2rem;
-  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 100%;
   border: 0;
   border-radius: 7px;
   background: transparent;
   color: inherit;
   font: inherit;
   font-size: 1.125rem;
+  line-height: 1;
   cursor: pointer;
 }
 
