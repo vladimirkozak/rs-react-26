@@ -17,3 +17,9 @@
 .activeLink {
   border-bottom-color: currentColor;
 }
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

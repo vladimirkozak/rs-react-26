@@ -55,3 +55,11 @@
 - **Decision & justification:** Declined by student — implemented both auto-remove at decrement from 1 and an explicit Remove button, but gave no reason for that choice when asked. Justification still owed.
 - **Concepts explained:** Memoized selectors (`createSelector`), derived state via selectors, joining normalized cart with products, why components should not compute totals inline.
 - **TODO:** Testing strategy decision (unit/component tests, API mocking); cart persistence decision and implementation.
+
+## 2026-12-26 — Cart Summary in Header (Feature 4)
+
+- **Did:** Added `CartSummary` (item count + total from `selectTotalCount`/`selectTotalPrice`) into the shared `Layout` header actions, visible on both `/` and `/cart`; moved the header count out of the nav link.
+- **Options considered:** Where to show the always-visible cart summary with count and totals — header actions (shared layout) vs sticky flyout/drawer; count and total via existing selectors.
+- **Decision & justification:** Put the summary (count and total) in the Layout header instead of a sticky flyout so it doesn't cover catalog content and keeps cart totals always visible without extra clicks or UI complexity.
+- **Concepts explained:** Layout-level components persist across routes, reusing derived selectors for count and total.
+- **TODO:** Cart persistence decision (localStorage) and implementation; unit tests; E2E specs; deploy `base`.

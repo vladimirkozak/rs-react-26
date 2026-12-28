@@ -1,15 +1,12 @@
 import { NavLink, Outlet } from 'react-router';
 import { ThemeToggle } from '../ui/ThemeToggle/ThemeToggle';
-import { useAppSelector } from '../../store/hooks';
 import styles from './Layout.module.css';
-import { selectTotalCount } from '../../store/selectors/cartSelectors';
+import { CartSummary } from '../Cart/CartSummary/CartSummary';
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   isActive ? styles.activeLink : styles.link;
 
 export function Layout() {
-  const totalCount = useAppSelector(selectTotalCount);
-
   return (
     <div>
       <header className={styles.header}>
@@ -18,10 +15,13 @@ export function Layout() {
             Products
           </NavLink>
           <NavLink to="/cart" className={linkClass}>
-            Cart {totalCount > 0 && `(${totalCount})`}
+            Cart
           </NavLink>
         </nav>
-        <ThemeToggle />
+        <div className={styles.actions}>
+          <CartSummary />
+          <ThemeToggle />
+        </div>
       </header>
       <main>
         <Outlet />
