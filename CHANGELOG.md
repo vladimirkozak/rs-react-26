@@ -87,3 +87,19 @@
 - **Decision & justification:** Per logged strategy — unit tests for reducers/selectors/storage plus integration tests of components with an isolated test store, `vi.stubGlobal('fetch')`, and `localStorage.clear()` in `beforeEach`.
 - **Concepts explained:** Test store factory vs singleton store, `MemoryRouter` vs `BrowserRouter`, mocking global fetch, storage cleanup between tests, reading coverage reports.
 - **TODO:** E2E scope decision and specs; deploy `base`/live link.
+
+## 2026-12-26 — E2E Scope & Structure
+
+- **Did:** Chose the E2E approach (specs to be written next): four end-to-end journeys — add to cart, change quantity/remove, cart persists across navigation and reload, theme toggle — with the API mocked via `page.route()`, inline `getByRole` locators, and an isolated browser context per test.
+- **Options considered:** Which journeys to cover; `localStorage` isolation per test (fresh context vs `addInitScript`/clear); organization as page-object helpers vs inline role selectors; network via `page.route()` stub vs the real API; weighed CI determinism and what each spec actually proves (Playwright links in `docs/README.md`).
+- **Decision & justification:** Cover four end-to-end scenarios (add to cart, change quantity/remove, cart persistence across navigation and reload, theme toggle) with an API mock via `page.route()` and inline `getByRole` selectors inside an isolated browser context for full determinism without network dependence and without Page Object overhead.
+- **Concepts explained:** Route interception with `page.route`, isolated browser contexts/fixtures, role-based locators, `localStorage` isolation per test, running E2E against the built app (`webServer` build + preview).
+- **TODO:** Replace `e2e/example.spec.ts` with the real journey specs; run `pnpm e2e`; deploy `base` + live link.
+
+## 2026-12-26 — E2E Specs
+
+- **Did:** Replaced `e2e/example.spec.ts` with `e2e/shop.spec.ts`: four journey tests (add to cart + summary, change quantity/remove on `/cart`, cart persists across navigation and reload, theme toggle saved to `localStorage`), product API stubbed with `page.route('**/products')` and `route.fulfill({ json })`, inline role/label locators, each test in a fresh isolated context. `pnpm e2e` against the built app (`pnpm build && pnpm preview`): 4/4 passed headlessly.
+- **Options considered:** Follows the logged E2E scope & structure decision.
+- **Decision & justification:** Per logged decision — four end-to-end journeys, `page.route` API mock, inline `getByRole` locators, isolated contexts for determinism.
+- **Concepts explained:** `page.route` fulfilment before navigation, `getByLabel` for `aria-label`, `toHaveAttribute` on `<html>` for theme, reload persistence check, E2E against production build.
+- **TODO:** Deployment (`base` in `vite.config.ts` for the chosen host) and live link in the PR.
