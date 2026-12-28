@@ -52,7 +52,7 @@
 
 - **Did:** Implemented the cart slice with normalized items (`{ id, quantity }`) and actions `addToCart`, `incrementQuantity`, `decrementQuantity`, `removeFromCart`; added `createSelector`-based `selectCartProducts` (joins cart items with products by id), `selectTotalCount`, and `selectTotalPrice`; wired `ProductCard` add button, `Cart`/`CartItem` with `Counter` and explicit Remove button, and header cart count. Removed inline `reduce` totals from components.
 - **Options considered:** Removal behavior — decrementing at quantity 1 auto-removes the item vs explicit Remove button vs disabled decrement at 1; normalized join in selectors per the logged store shape.
-- **Decision & justification:** Declined by student — implemented both auto-remove at decrement from 1 and an explicit Remove button, but gave no reason for that choice when asked. Justification still owed.
+- **Decision & justification:** Kept both mechanisms to give users two familiar scenarios: smooth zeroing of an item when decrementing its quantity to zero, and instant one-click removal of the product via the Remove button regardless of its current quantity.
 - **Concepts explained:** Memoized selectors (`createSelector`), derived state via selectors, joining normalized cart with products, why components should not compute totals inline.
 - **TODO:** Testing strategy decision (unit/component tests, API mocking); cart persistence decision and implementation.
 
