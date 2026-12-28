@@ -71,3 +71,19 @@
 - **Decision & justification:** Sync at the Redux store level (initialState + `store.subscribe` / listener middleware) rather than a custom React hook: persistence logic is encapsulated in the store layer and independent of component lifecycle, initial cart state is rehydrated synchronously before the first render (no empty-counter flicker), and the slice and UI components stay easy to test in isolation with a mocked storage or injected `preloadedState`.
 - **Concepts explained:** Synchronous rehydration vs post-render `useEffect` sync, `store.subscribe`/`listenerMiddleware` trade-offs, validating parsed JSON from storage, test isolation via `preloadedState`.
 - **TODO:** Testing strategy decision (unit/component tests, API mocking); E2E scope decision and specs; deploy `base`/live link.
+
+## 2026-12-26 — Testing Strategy
+
+- **Did:** Chose the testing approach for unit/integration tests (implementation next): unit tests for reducers/selectors/storage in Vitest + integration tests of components via RTL with an isolated test store, `vi.stubGlobal('fetch')` for the API, and `localStorage` cleared in `beforeEach`.
+- **Options considered:** Unit tests of slices/selectors directly vs component tests via RTL (or both levels); API/storage isolation via `fetch` mock vs MSW vs thunk `extraArgument`; weighing coverage, determinism, test isolation, and behaviour-vs-implementation focus (Vitest/RTL links in `docs/README.md`).
+- **Decision & justification:** Combined strategy — unit tests for reducers/selectors/storage in Vitest plus integration tests of components through RTL with an isolated test store, `vi.stubGlobal('fetch')`, and `localStorage` cleared in `beforeEach` — to get high coverage, determinism, full isolation between tests without the extra MSW setup, and verification of real user-visible behaviour.
+- **Concepts explained:** Test store built with `configureStore` + `preloadedState`, mocking global `fetch`, storage cleanup between tests, testing behaviour rather than implementation.
+- **TODO:** Fix `src/App.test.tsx` (Provider + test store, mocked fetch, Router); add unit tests for `cartSlice`, `productsSlice`, `cartSelectors`, `cartStorage`; component tests for theme, product list, cart; meet coverage thresholds.
+
+## 2026-12-26 — Unit & Integration Tests
+
+- **Did:** Added `src/test/testUtils.tsx` (`makeStore(preloadedState?)` with real reducers + cart listener), moved `BrowserRouter` from `App` to `main.tsx` so tests wrap in `MemoryRouter`, added empty/loading/error states and a back link in `Cart`, and wrote unit tests for `cartSlice`/selectors (`cartSlice.test.ts`), `cartStorage` (`cartStorage.test.ts`), and App integration tests with `vi.stubGlobal('fetch')` and `localStorage` cleanup. 11 tests pass; coverage 90.6% statements / 90.15% lines / 76.78% branches / 91.93% functions (above thresholds).
+- **Options considered:** Follows the logged combined testing strategy (unit + RTL integration with mocked fetch).
+- **Decision & justification:** Per logged strategy — unit tests for reducers/selectors/storage plus integration tests of components with an isolated test store, `vi.stubGlobal('fetch')`, and `localStorage.clear()` in `beforeEach`.
+- **Concepts explained:** Test store factory vs singleton store, `MemoryRouter` vs `BrowserRouter`, mocking global fetch, storage cleanup between tests, reading coverage reports.
+- **TODO:** E2E scope decision and specs; deploy `base`/live link.

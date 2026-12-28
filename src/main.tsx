@@ -18,6 +18,7 @@ import { App } from './App.tsx';
 import './index.css';
 import { Provider } from 'react-redux';
 import { store } from './store/store.ts';
+import { BrowserRouter } from 'react-router';
 
 const rootElement = document.querySelector('#root');
 if (!rootElement) {
@@ -27,7 +28,9 @@ if (!rootElement) {
 createRoot(rootElement).render(
   <StrictMode>
     <Provider store={store}>
-      <App />
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
+        <App />
+      </BrowserRouter>
     </Provider>
   </StrictMode>,
 );

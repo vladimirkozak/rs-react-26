@@ -39,8 +39,7 @@ export function loadCart(): CartItem[] {
     }
 
     return parsed.every((item: unknown): item is CartItem => isCartItem(item)) ? parsed : [];
-  } catch (error) {
-    console.warn('Failed to load the cart', error);
+  } catch {
     return [];
   }
 }
